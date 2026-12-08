@@ -15,8 +15,9 @@ Open the folder in Android Studio, or:
 ./gradlew bundleRelease          # signed AAB if keystore.properties exists
 ```
 
-Release builds also use the AdMob **test** ids until real ones are set: replace the defaults in
-`app/build.gradle.kts` or pass `-PADMOB_APP_ID=… -PADMOB_BANNER=… -PADMOB_INTERSTITIAL=… -PADMOB_REWARDED=…`.
+Release builds use the real AdMob app `ca-app-pub-1210933263813150~7962368920` (banner, interstitial
+and rewarded units in `app/build.gradle.kts`); override with `-PADMOB_APP_ID=… -PADMOB_BANNER=…
+-PADMOB_INTERSTITIAL=… -PADMOB_REWARDED=…`. Debug builds always use Google's test ids.
 
 ## Project structure
 

@@ -11,12 +11,16 @@ val keystoreProps = Properties().apply {
 }
 fun prop(name: String, def: String) = (findProperty(name) as String?) ?: def
 
-// Google's official AdMob TEST ids. Replace the release defaults (or pass -PADMOB_*) once the
-// Eco-Blast app exists in AdMob.
+// Google's official AdMob TEST ids (debug builds) and the real Eco-Blast ids (release builds;
+// override with -PADMOB_*).
 val testAppId = "ca-app-pub-3940256099942544~3347511713"
 val testBanner = "ca-app-pub-3940256099942544/9214589741" // adaptive banner test unit
 val testInterstitial = "ca-app-pub-3940256099942544/1033173712"
 val testRewarded = "ca-app-pub-3940256099942544/5224354917"
+val realAppId = "ca-app-pub-1210933263813150~7962368920"
+val realBanner = "ca-app-pub-1210933263813150/2378869753"
+val realInterstitial = "ca-app-pub-1210933263813150/1065788089"
+val realRewarded = "ca-app-pub-1210933263813150/6426633819"
 
 android {
     namespace = "com.maximasoft.ecoblast"
@@ -53,10 +57,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            manifestPlaceholders["admobAppId"] = prop("ADMOB_APP_ID", testAppId)
-            buildConfigField("String", "AD_BANNER", "\"${prop("ADMOB_BANNER", testBanner)}\"")
-            buildConfigField("String", "AD_INTERSTITIAL", "\"${prop("ADMOB_INTERSTITIAL", testInterstitial)}\"")
-            buildConfigField("String", "AD_REWARDED", "\"${prop("ADMOB_REWARDED", testRewarded)}\"")
+            manifestPlaceholders["admobAppId"] = prop("ADMOB_APP_ID", realAppId)
+            buildConfigField("String", "AD_BANNER", "\"${prop("ADMOB_BANNER", realBanner)}\"")
+            buildConfigField("String", "AD_INTERSTITIAL", "\"${prop("ADMOB_INTERSTITIAL", realInterstitial)}\"")
+            buildConfigField("String", "AD_REWARDED", "\"${prop("ADMOB_REWARDED", realRewarded)}\"")
             if (keystorePropsFile.exists()) signingConfig = signingConfigs.getByName("release")
         }
     }
