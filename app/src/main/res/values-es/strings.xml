@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Jugar</string>
+    <string name="level_n">Nivel %1$d</string>
+    <string name="levels">Niveles</string>
+    <string name="settings">Ajustes</string>
+    <string name="how_to_play">Cómo jugar</string>
+    <string name="sound">Sonido</string>
+    <string name="vibration">Vibración</string>
+    <string name="privacy_options">Opciones de privacidad</string>
+    <string name="close">Cerrar</string>
+    <string name="got_it">¡Entendido!</string>
+
+    <string name="moves">Jugadas</string>
+    <string name="score_n">Puntos: %1$d</string>
+    <string name="best_n">Récord: %1$d</string>
+    <string name="new_best">¡Nuevo récord!</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="goals">Objetivos</string>
+    <string name="eco_boost">Eco-Impulso</string>
+    <string name="boost_tap">¡TOCA!</string>
+    <string name="free_power">🎬 Potenciador gratis</string>
+    <string name="watch_ad_moves">🎬 Ver anuncio +5 jugadas</string>
+    <string name="ad_not_ready">El anuncio aún no está listo. Inténtalo de nuevo en un momento.</string>
+    <string name="locked_level">¡Primero completa los niveles anteriores!</string>
+
+    <string name="level_complete">¡Nivel completado!</string>
+    <string name="out_of_moves">¡Sin jugadas!</string>
+    <string name="out_of_moves_msg">¡Casi lo logras! La tierra aún te necesita. ¿Seguimos?</string>
+    <string name="next_level">Siguiente nivel</string>
+    <string name="retry">Reintentar</string>
+    <string name="menu">Menú</string>
+    <string name="resume">Continuar</string>
+    <string name="restart">Reiniciar</string>
+    <string name="paused">Pausa</string>
+
+    <string name="fx_great">¡Genial!</string>
+    <string name="fx_awesome">¡Increíble!</string>
+    <string name="fx_eco_combo">¡Eco-Combo!</string>
+    <string name="fx_shuffle">¡Mezclando!</string>
+    <string name="fx_planet_healed">¡Tierra restaurada!</string>
+    <string name="fx_eco_boost">¡Eco-Impulso!</string>
+    <string name="fx_turbine">¡Turbina eólica!</string>
+    <string name="fx_bomb">¡Bomba natural!</string>
+    <string name="fx_flare">¡Erupción solar!</string>
+    <string name="fx_last_moves">¡Últimas 5 jugadas!</string>
+    <string name="fx_moves_added">¡+5 jugadas!</string>
+    <string name="fx_gift">¡Regalo!</string>
+
+    <string name="help_basic">Toca grupos de 2 o más bloques iguales. ¡Cumple todos los objetivos antes de quedarte sin jugadas!</string>
+    <string name="help_blue">Agua: riega la tierra seca debajo y alrededor, creando ríos.</string>
+    <string name="help_green">Bosque: hace crecer árboles en la tierra regada debajo y alrededor.</string>
+    <string name="help_yellow">Sol: carga la barra de Eco-Impulso. ¡Cuando esté llena, tócala para transformar la tierra!</string>
+    <string name="help_purple">Flor: puntos extra y un toque de color.</string>
+    <string name="help_magma">Magma: no se puede tocar. Explota bloques a su lado para enfriarlo en piedra y vuelve a explotar para romperla.</string>
+    <string name="help_turbine">5–6 bloques: la Turbina eólica limpia una fila o columna entera.</string>
+    <string name="help_bomb">7–8 bloques: la Bomba natural explota un área de 3×3 y la convierte en bosque.</string>
+    <string name="help_flare">9+ bloques: la Erupción solar destruye todos los bloques de su color.</string>
+
+    <string name="developed_by">Desarrollado por Maximasoft</string>
+    <string name="version_n">Versión %1$s</string>
+</resources>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Oyna</string>
+    <string name="level_n">Bölüm %1$d</string>
+    <string name="levels">Bölümler</string>
+    <string name="settings">Ayarlar</string>
+    <string name="how_to_play">Nasıl Oynanır</string>
+    <string name="sound">Ses</string>
+    <string name="vibration">Titreşim</string>
+    <string name="privacy_options">Gizlilik Seçenekleri</string>
+    <string name="close">Kapat</string>
+    <string name="got_it">Anladım!</string>
+
+    <string name="moves">Hamle</string>
+    <string name="score_n">Puan: %1$d</string>
+    <string name="best_n">En iyi: %1$d</string>
+    <string name="new_best">Yeni rekor!</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="goals">Hedefler</string>
+    <string name="eco_boost">Eko-Güç</string>
+    <string name="boost_tap">DOKUN!</string>
+    <string name="free_power">🎬 Ücretsiz Güçlendirici</string>
+    <string name="watch_ad_moves">🎬 Reklam İzle +5 Hamle</string>
+    <string name="ad_not_ready">Reklam henüz hazır değil. Lütfen biraz sonra tekrar dene.</string>
+    <string name="locked_level">Önce önceki bölümleri bitir!</string>
+
+    <string name="level_complete">Bölüm Tamamlandı!</string>
+    <string name="out_of_moves">Hamlen Bitti!</string>
+    <string name="out_of_moves_msg">Çok yaklaştın! Toprak hâlâ sana ihtiyaç duyuyor. Devam edelim mi?</string>
+    <string name="next_level">Sonraki Bölüm</string>
+    <string name="retry">Tekrar Dene</string>
+    <string name="menu">Menü</string>
+    <string name="resume">Devam Et</string>
+    <string name="restart">Yeniden Başlat</string>
+    <string name="paused">Duraklatıldı</string>
+
+    <string name="fx_great">Harika!</string>
+    <string name="fx_awesome">Muhteşem!</string>
+    <string name="fx_eco_combo">Eko-Kombo!</string>
+    <string name="fx_shuffle">Karıştırılıyor!</string>
+    <string name="fx_planet_healed">Doğa Canlandı!</string>
+    <string name="fx_eco_boost">Eko-Güç!</string>
+    <string name="fx_turbine">Rüzgar Türbini!</string>
+    <string name="fx_bomb">Doğa Bombası!</string>
+    <string name="fx_flare">Güneş Patlaması!</string>
+    <string name="fx_last_moves">Son 5 hamle!</string>
+    <string name="fx_moves_added">+5 Hamle!</string>
+    <string name="fx_gift">Hediye!</string>
+
+    <string name="help_basic">Aynı renkteki en az 2 bitişik bloğa dokunarak patlat. Hamlelerin bitmeden tüm hedefleri tamamla!</string>
+    <string name="help_blue">Su: Altındaki ve çevresindeki kurak toprağı sular, nehirler oluşturur.</string>
+    <string name="help_green">Orman: Altındaki ve çevresindeki sulanmış topraklarda ağaç yetiştirir.</string>
+    <string name="help_yellow">Güneş: Eko-Güç barını doldurur. Bar dolunca ona dokun ve toprağı dönüştür!</string>
+    <string name="help_purple">Çiçek: Bonus puan ve renk cümbüşü.</string>
+    <string name="help_magma">Magma: Dokunulamaz. Yanındaki blokları patlatarak taşa dönüştür, sonra tekrar patlatıp kır.</string>
+    <string name="help_turbine">5–6 blok: Rüzgar Türbini bütün bir satırı veya sütunu temizler.</string>
+    <string name="help_bomb">7–8 blok: Doğa Bombası 3×3 alanı patlatır ve ormana çevirir.</string>
+    <string name="help_flare">9+ blok: Güneş Patlaması kendi rengindeki tüm blokları yok eder.</string>
+
+    <string name="developed_by">Maximasoft tarafından geliştirildi</string>
+    <string name="version_n">Sürüm %1$s</string>
+</resources>

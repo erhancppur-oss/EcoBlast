@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Играть</string>
+    <string name="level_n">Уровень %1$d</string>
+    <string name="levels">Уровни</string>
+    <string name="settings">Настройки</string>
+    <string name="how_to_play">Как играть</string>
+    <string name="sound">Звук</string>
+    <string name="vibration">Вибрация</string>
+    <string name="privacy_options">Настройки конфиденциальности</string>
+    <string name="close">Закрыть</string>
+    <string name="got_it">Понятно!</string>
+
+    <string name="moves">Ходы</string>
+    <string name="score_n">Очки: %1$d</string>
+    <string name="best_n">Рекорд: %1$d</string>
+    <string name="new_best">Новый рекорд!</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="goals">Цели</string>
+    <string name="eco_boost">Эко-заряд</string>
+    <string name="boost_tap">ЖМИ!</string>
+    <string name="free_power">🎬 Бесплатный бонус</string>
+    <string name="watch_ad_moves">🎬 Реклама +5 ходов</string>
+    <string name="ad_not_ready">Реклама ещё не готова. Попробуйте чуть позже.</string>
+    <string name="locked_level">Сначала пройди предыдущие уровни!</string>
+
+    <string name="level_complete">Уровень пройден!</string>
+    <string name="out_of_moves">Ходы закончились!</string>
+    <string name="out_of_moves_msg">Совсем чуть-чуть! Земля всё ещё ждёт тебя. Продолжим?</string>
+    <string name="next_level">Следующий уровень</string>
+    <string name="retry">Ещё раз</string>
+    <string name="menu">Меню</string>
+    <string name="resume">Продолжить</string>
+    <string name="restart">Заново</string>
+    <string name="paused">Пауза</string>
+
+    <string name="fx_great">Отлично!</string>
+    <string name="fx_awesome">Потрясающе!</string>
+    <string name="fx_eco_combo">Эко-комбо!</string>
+    <string name="fx_shuffle">Перемешиваем!</string>
+    <string name="fx_planet_healed">Земля ожила!</string>
+    <string name="fx_eco_boost">Эко-заряд!</string>
+    <string name="fx_turbine">Ветряк!</string>
+    <string name="fx_bomb">Бомба природы!</string>
+    <string name="fx_flare">Солнечная вспышка!</string>
+    <string name="fx_last_moves">Последние 5 ходов!</string>
+    <string name="fx_moves_added">+5 ходов!</string>
+    <string name="fx_gift">Подарок!</string>
+
+    <string name="help_basic">Нажимай на группы из 2 и более одинаковых блоков. Выполни все цели, пока не кончились ходы!</string>
+    <string name="help_blue">Вода: орошает сухую землю под собой и вокруг, создавая реки.</string>
+    <string name="help_green">Лес: выращивает деревья на орошённой земле под собой и вокруг.</string>
+    <string name="help_yellow">Солнце: заряжает шкалу Эко-заряда. Когда она заполнится, нажми на неё и преобрази землю!</string>
+    <string name="help_purple">Цветок: бонусные очки и яркие краски.</string>
+    <string name="help_magma">Магма: на неё нельзя нажать. Взрывай блоки рядом, чтобы она остыла и стала камнем, затем взорви ещё раз, чтобы разбить его.</string>
+    <string name="help_turbine">5–6 блоков: Ветряк очищает целый ряд или столбец.</string>
+    <string name="help_bomb">7–8 блоков: Бомба природы взрывает область 3×3 и превращает её в лес.</string>
+    <string name="help_flare">9+ блоков: Солнечная вспышка уничтожает все блоки своего цвета.</string>
+
+    <string name="developed_by">Разработано Maximasoft</string>
+    <string name="version_n">Версия %1$s</string>
+</resources>

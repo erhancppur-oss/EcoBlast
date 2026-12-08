@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Spielen</string>
+    <string name="level_n">Level %1$d</string>
+    <string name="levels">Levels</string>
+    <string name="settings">Einstellungen</string>
+    <string name="how_to_play">Spielanleitung</string>
+    <string name="sound">Ton</string>
+    <string name="vibration">Vibration</string>
+    <string name="privacy_options">Datenschutzoptionen</string>
+    <string name="close">Schließen</string>
+    <string name="got_it">Verstanden!</string>
+
+    <string name="moves">Züge</string>
+    <string name="score_n">Punkte: %1$d</string>
+    <string name="best_n">Rekord: %1$d</string>
+    <string name="new_best">Neuer Rekord!</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="goals">Ziele</string>
+    <string name="eco_boost">Öko-Boost</string>
+    <string name="boost_tap">TIPPEN!</string>
+    <string name="free_power">🎬 Gratis-Booster</string>
+    <string name="watch_ad_moves">🎬 Werbung ansehen +5 Züge</string>
+    <string name="ad_not_ready">Die Werbung ist noch nicht bereit. Bitte versuche es gleich noch einmal.</string>
+    <string name="locked_level">Schließe zuerst die vorherigen Level ab!</string>
+
+    <string name="level_complete">Level geschafft!</string>
+    <string name="out_of_moves">Keine Züge mehr!</string>
+    <string name="out_of_moves_msg">So knapp! Das Land braucht dich noch. Weiter terraformen?</string>
+    <string name="next_level">Nächstes Level</string>
+    <string name="retry">Nochmal</string>
+    <string name="menu">Menü</string>
+    <string name="resume">Weiter</string>
+    <string name="restart">Neustart</string>
+    <string name="paused">Pause</string>
+
+    <string name="fx_great">Super!</string>
+    <string name="fx_awesome">Fantastisch!</string>
+    <string name="fx_eco_combo">Öko-Kombo!</string>
+    <string name="fx_shuffle">Mischen!</string>
+    <string name="fx_planet_healed">Land gerettet!</string>
+    <string name="fx_eco_boost">Öko-Boost!</string>
+    <string name="fx_turbine">Windturbine!</string>
+    <string name="fx_bomb">Naturbombe!</string>
+    <string name="fx_flare">Sonneneruption!</string>
+    <string name="fx_last_moves">Letzte 5 Züge!</string>
+    <string name="fx_moves_added">+5 Züge!</string>
+    <string name="fx_gift">Geschenk!</string>
+
+    <string name="help_basic">Tippe auf Gruppen aus 2 oder mehr gleichen Blöcken. Erfülle alle Ziele, bevor dir die Züge ausgehen!</string>
+    <string name="help_blue">Wasser: bewässert das trockene Land darunter und drumherum und lässt Flüsse entstehen.</string>
+    <string name="help_green">Wald: lässt auf bewässertem Land darunter und drumherum Bäume wachsen.</string>
+    <string name="help_yellow">Sonne: lädt die Öko-Boost-Leiste auf. Ist sie voll, tippe darauf und verwandle das Land!</string>
+    <string name="help_purple">Blüte: Bonuspunkte und ein Farbtupfer.</string>
+    <string name="help_magma">Magma: kann nicht angetippt werden. Sprenge Blöcke daneben, um es zu Stein abzukühlen, und sprenge erneut, um ihn zu zerbrechen.</string>
+    <string name="help_turbine">5–6 Blöcke: Die Windturbine räumt eine ganze Reihe oder Spalte ab.</string>
+    <string name="help_bomb">7–8 Blöcke: Die Naturbombe sprengt einen 3×3-Bereich und verwandelt ihn in Wald.</string>
+    <string name="help_flare">9+ Blöcke: Die Sonneneruption zerstört alle Blöcke ihrer Farbe.</string>
+
+    <string name="developed_by">Entwickelt von Maximasoft</string>
+    <string name="version_n">Version %1$s</string>
+</resources>

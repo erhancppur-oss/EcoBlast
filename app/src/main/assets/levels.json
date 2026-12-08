@@ -1,0 +1,24 @@
+{
+  "levels": [
+    {"rows": 7, "cols": 7, "moves": 20, "colors": ["blue", "green", "yellow"], "goals": [{"type": "water", "count": 30}], "stars": [11500, 13500]},
+    {"rows": 7, "cols": 7, "moves": 22, "colors": ["blue", "green", "yellow"], "goals": [{"type": "forest", "count": 14}], "stars": [12000, 14500]},
+    {"rows": 8, "cols": 8, "moves": 24, "colors": ["blue", "green", "yellow"], "goals": [{"type": "forest", "count": 22}, {"type": "yellow", "count": 25}], "stars": [16000, 19500]},
+    {"rows": 8, "cols": 8, "moves": 24, "colors": ["blue", "green", "yellow"], "magma": 5, "goals": [{"type": "magma", "count": 5}, {"type": "forest", "count": 18}], "stars": [16000, 18500]},
+    {"rows": 8, "cols": 8, "moves": 26, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "forest", "count": 26}], "stars": [13000, 15500]},
+    {"rows": 8, "cols": 8, "moves": 25, "colors": ["blue", "green", "yellow", "purple"], "wet": 12, "goals": [{"type": "blue", "count": 30}, {"type": "green", "count": 30}], "stars": [11500, 14500]},
+    {"rows": 9, "cols": 9, "moves": 28, "colors": ["blue", "green", "yellow", "purple"], "magma": 6, "magmaSpawn": 0.02, "magmaCap": 8, "goals": [{"type": "magma", "count": 8}, {"type": "forest", "count": 30}], "stars": [14000, 18000]},
+    {"rows": 9, "cols": 9, "moves": 28, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "forest", "count": 45}], "stars": [14500, 17500]},
+    {"rows": 9, "cols": 9, "moves": 30, "colors": ["blue", "green", "yellow", "purple"], "magma": 8, "magmaSpawn": 0.03, "magmaCap": 10, "goals": [{"type": "magma", "count": 10}, {"type": "forest", "count": 35}], "stars": [15500, 19000]},
+    {"rows": 9, "cols": 9, "moves": 32, "colors": ["blue", "green", "yellow", "purple"], "magma": 10, "magmaSpawn": 0.04, "magmaCap": 12, "goals": [{"type": "forest", "count": 55}, {"type": "magma", "count": 15}], "stars": [16500, 19500]},
+    {"rows": 8, "cols": 8, "moves": 22, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "water", "count": 56}], "stars": [11000, 14000]},
+    {"rows": 9, "cols": 9, "moves": 26, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "yellow", "count": 40}, {"type": "purple", "count": 40}], "stars": [13000, 17000]},
+    {"rows": 9, "cols": 9, "moves": 30, "colors": ["blue", "green", "yellow", "purple"], "magma": 12, "magmaSpawn": 0.05, "magmaCap": 14, "goals": [{"type": "magma", "count": 18}], "stars": [16000, 20000]},
+    {"rows": 9, "cols": 9, "moves": 28, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "forest", "count": 60}], "stars": [14000, 16500]},
+    {"rows": 9, "cols": 9, "moves": 30, "colors": ["blue", "green", "yellow", "purple"], "magma": 8, "magmaSpawn": 0.03, "magmaCap": 10, "goals": [{"type": "forest", "count": 50}, {"type": "magma", "count": 10}, {"type": "yellow", "count": 28}], "stars": [14000, 17000]},
+    {"rows": 8, "cols": 8, "moves": 22, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "forest", "count": 42}], "stars": [10000, 12500]},
+    {"rows": 9, "cols": 9, "moves": 32, "colors": ["blue", "green", "yellow", "purple"], "magma": 14, "magmaSpawn": 0.06, "magmaCap": 16, "goals": [{"type": "magma", "count": 22}, {"type": "forest", "count": 36}], "stars": [16000, 20000]},
+    {"rows": 9, "cols": 9, "moves": 28, "colors": ["blue", "green", "yellow", "purple"], "goals": [{"type": "forest", "count": 62}], "stars": [13500, 17000]},
+    {"rows": 9, "cols": 9, "moves": 29, "colors": ["blue", "green", "yellow", "purple"], "magma": 10, "magmaSpawn": 0.05, "magmaCap": 12, "goals": [{"type": "forest", "count": 56}, {"type": "magma", "count": 14}], "stars": [14500, 16500]},
+    {"rows": 9, "cols": 9, "moves": 34, "colors": ["blue", "green", "yellow", "purple"], "magma": 16, "magmaSpawn": 0.06, "magmaCap": 18, "goals": [{"type": "forest", "count": 64}, {"type": "magma", "count": 20}], "stars": [17000, 20000]}
+  ]
+}

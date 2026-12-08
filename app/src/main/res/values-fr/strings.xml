@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="play">Jouer</string>
+    <string name="level_n">Niveau %1$d</string>
+    <string name="levels">Niveaux</string>
+    <string name="settings">Paramètres</string>
+    <string name="how_to_play">Comment jouer</string>
+    <string name="sound">Son</string>
+    <string name="vibration">Vibration</string>
+    <string name="privacy_options">Options de confidentialité</string>
+    <string name="close">Fermer</string>
+    <string name="got_it">Compris !</string>
+
+    <string name="moves">Coups</string>
+    <string name="score_n">Score : %1$d</string>
+    <string name="best_n">Record : %1$d</string>
+    <string name="new_best">Nouveau record !</string>
+    <string name="stars_total">★ %1$d</string>
+    <string name="goals">Objectifs</string>
+    <string name="eco_boost">Éco-Boost</string>
+    <string name="boost_tap">TOUCHE !</string>
+    <string name="free_power">🎬 Bonus gratuit</string>
+    <string name="watch_ad_moves">🎬 Pub +5 coups</string>
+    <string name="ad_not_ready">La pub n\'est pas encore prête. Réessaie dans un instant.</string>
+    <string name="locked_level">Termine d\'abord les niveaux précédents !</string>
+
+    <string name="level_complete">Niveau terminé !</string>
+    <string name="out_of_moves">Plus de coups !</string>
+    <string name="out_of_moves_msg">Si près du but ! La terre a encore besoin de toi. On continue ?</string>
+    <string name="next_level">Niveau suivant</string>
+    <string name="retry">Réessayer</string>
+    <string name="menu">Menu</string>
+    <string name="resume">Reprendre</string>
+    <string name="restart">Recommencer</string>
+    <string name="paused">Pause</string>
+
+    <string name="fx_great">Super !</string>
+    <string name="fx_awesome">Génial !</string>
+    <string name="fx_eco_combo">Éco-Combo !</string>
+    <string name="fx_shuffle">Mélange !</string>
+    <string name="fx_planet_healed">Terre restaurée !</string>
+    <string name="fx_eco_boost">Éco-Boost !</string>
+    <string name="fx_turbine">Éolienne !</string>
+    <string name="fx_bomb">Bombe nature !</string>
+    <string name="fx_flare">Éruption solaire !</string>
+    <string name="fx_last_moves">5 derniers coups !</string>
+    <string name="fx_moves_added">+5 coups !</string>
+    <string name="fx_gift">Cadeau !</string>
+
+    <string name="help_basic">Touche des groupes d\'au moins 2 blocs identiques. Remplis tous les objectifs avant d\'être à court de coups !</string>
+    <string name="help_blue">Eau : arrose la terre sèche dessous et autour, et crée des rivières.</string>
+    <string name="help_green">Forêt : fait pousser des arbres sur la terre arrosée dessous et autour.</string>
+    <string name="help_yellow">Soleil : remplit la barre Éco-Boost. Quand elle est pleine, touche-la pour transformer la terre !</string>
+    <string name="help_purple">Fleur : des points bonus et une touche de couleur.</string>
+    <string name="help_magma">Magma : impossible à toucher. Fais exploser des blocs à côté pour le refroidir en pierre, puis encore une fois pour la briser.</string>
+    <string name="help_turbine">5–6 blocs : l\'Éolienne nettoie une ligne ou une colonne entière.</string>
+    <string name="help_bomb">7–8 blocs : la Bombe nature fait exploser une zone 3×3 et la transforme en forêt.</string>
+    <string name="help_flare">9+ blocs : l\'Éruption solaire détruit tous les blocs de sa couleur.</string>
+
+    <string name="developed_by">Développé par Maximasoft</string>
+    <string name="version_n">Version %1$s</string>
+</resources>
