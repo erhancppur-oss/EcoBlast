@@ -52,7 +52,7 @@ Ready to turn a desert into a paradise?
 **Uygulama adı (≤30):** Eco-Blast: Terraforming
 
 **Kısa açıklama (≤80):**
-Renkli blokları patlat, kuru toprağı sula, ormanlar yetiştir, gezegeni iyileştir!
+Renkli blokları patlat, toprağı sula, ormanlar yetiştir, gezegeni iyileştir!
 
 **Tam açıklama:**
 Blokları patlat. Gezegeni iyileştir. 🌍
