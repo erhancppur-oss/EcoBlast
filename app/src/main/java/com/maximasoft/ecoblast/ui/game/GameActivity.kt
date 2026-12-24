@@ -1,5 +1,6 @@
 package com.maximasoft.ecoblast.ui.game
 
+import com.maximasoft.ecoblast.kit.RemoveAds
 import android.os.Bundle
 import android.view.Gravity
 import android.view.ViewGroup
@@ -68,6 +69,7 @@ class GameActivity : AppCompatActivity() {
             if (vm.hud.value?.boostReady == true) vm.useBoost()
         }
         b.btnPause.bouncy { showPause() }
+        if (RemoveAds.owned()) b.btnFreePower.text = getString(R.string.free_power).replace("\uD83C\uDFAC", "\uD83C\uDF81")
         b.btnFreePower.bouncy {
             eco.ads.showRewarded(this, onReward = { vm.grantFreePower() }, onUnavailable = { adNotReady() })
         }
@@ -148,7 +150,7 @@ class GameActivity : AppCompatActivity() {
     private fun showOutOfMoves(e: GameEvent.OutOfMoves) {
         val d = EcoDialog(this).title(getString(R.string.out_of_moves)).message(getString(R.string.out_of_moves_msg))
         if (e.canBuyMoves) {
-            d.button(getString(R.string.watch_ad_moves), R.drawable.btn_orange) {
+            d.button(getString(if (RemoveAds.owned()) R.string.fx_moves_added else R.string.watch_ad_moves), R.drawable.btn_orange) {
                 eco.ads.showRewarded(this, onReward = { vm.grantExtraMoves() }, onUnavailable = {
                     adNotReady()
                     showOutOfMoves(e)

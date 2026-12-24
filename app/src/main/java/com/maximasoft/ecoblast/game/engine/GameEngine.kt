@@ -1,6 +1,7 @@
 package com.maximasoft.ecoblast.game.engine
 
 import android.graphics.Canvas
+import com.maximasoft.ecoblast.kit.Pix
 import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
@@ -134,10 +135,6 @@ class GameEngine(
     private val bmpPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val dst = RectF()
-    private var skyShader: Shader? = null
-    private var sunShader: Shader? = null
-    private val hillFar = Path()
-    private val hillNear = Path()
 
     fun post(cmd: () -> Unit) { commands.add(cmd) }
 
@@ -178,13 +175,6 @@ class GameEngine(
         blockArt.build(cs.toInt())
         terrainArt.build(cs.toInt())
 
-        skyShader = LinearGradient(0f, 0f, 0f, h.toFloat(),
-            intArrayOf(0xFF3FAEE8.toInt(), 0xFF8EDDF7.toInt(), 0xFFCFF5D8.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
-        sunShader = RadialGradient(w * 0.82f, h * 0.08f, w * 0.45f,
-            intArrayOf(0xCCFFF6C8.toInt(), 0x55FFE58A, 0x00FFE58A), floatArrayOf(0f, 0.35f, 1f), Shader.TileMode.CLAMP)
-        hill(hillFar, w.toFloat(), h.toFloat(), h * 0.78f, h * 0.05f, 1.3f, 0.6f)
-        hill(hillNear, w.toFloat(), h.toFloat(), h * 0.86f, h * 0.05f, 2.1f, 2.2f)
-
         if (!laidOut) {
             laidOut = true
             // Intro: every block drops in, column by column.
@@ -199,18 +189,6 @@ class GameEngine(
             bigText(fx.levelTitle, 0xFFFFE27A.toInt(), 1.6f)
             publishHud()
         }
-    }
-
-    private fun hill(path: Path, w: Float, h: Float, base: Float, amp: Float, freq: Float, phase: Float) {
-        path.reset()
-        path.moveTo(0f, h)
-        var x = 0f
-        while (x <= w + 10f) {
-            path.lineTo(x, base - amp * (0.6f * sin(x / w * PI.toFloat() * freq + phase) + 0.4f * sin(x / w * PI.toFloat() * freq * 2.3f + phase * 2f)))
-            x += 12f
-        }
-        path.lineTo(w, h)
-        path.close()
     }
 
     // ------------------------------------------------------------------ input
@@ -701,22 +679,12 @@ class GameEngine(
         c.translate(shake.offsetX, shake.offsetY)
         c.rotate(shake.angle, width / 2f, height / 2f)
 
-        // panel
-        paint.shader = null
-        paint.color = 0x40000000
-        val rad = cs * 0.45f
-        c.drawRoundRect(panelRect.left, panelRect.top + cs * 0.12f, panelRect.right, panelRect.bottom + cs * 0.12f, rad, rad, paint)
-        paint.color = -1
-        paint.shader = LinearGradient(0f, panelRect.top, 0f, panelRect.bottom, 0x8CFFFFFF.toInt(), 0x40FFFFFF, Shader.TileMode.CLAMP)
-        c.drawRoundRect(panelRect, rad, rad, paint)
-        paint.shader = null
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = cs * 0.05f
-        paint.color = 0xD9FFFFFF.toInt()
-        c.drawRoundRect(panelRect, rad, rad, paint)
-        paint.style = Paint.Style.FILL
+        // shadow under the board
+        paint.color = 0x59000000
+        c.drawRoundRect(panelRect.left, panelRect.top + cs * 0.14f, panelRect.right, panelRect.bottom + cs * 0.2f, cs * 0.3f, cs * 0.3f, paint)
 
         drawTerrain(c)
+        drawFrame(c, "e_beam", "e_corner")
 
         c.save()
         c.clipRect(boardRect.left - cs * 0.1f, boardRect.top, boardRect.right + cs * 0.1f, boardRect.bottom + cs * 0.12f)
@@ -731,46 +699,36 @@ class GameEngine(
         c.restore()
     }
 
+    private val bgSrc = android.graphics.Rect()
+
+    /** The valley: a dried-out land that turns green while the player terraforms. */
     private fun drawBackground(c: Canvas) {
-        paint.color = -1
-        paint.shader = skyShader
-        c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)
-        paint.color = -1
-        paint.shader = sunShader
-        c.drawRect(0f, 0f, width.toFloat(), height * 0.6f, paint)
-        paint.shader = null
-
-        // drifting clouds
-        for (k in 0 until 3) {
-            val speed = 8f + k * 5f
-            val cx = ((time * speed + k * width * 0.43f) % (width * 1.4f)) - width * 0.2f
-            val cy = height * (0.06f + k * 0.05f)
-            val r = width * (0.06f + k * 0.012f)
-            paint.color = 0x80FFFFFF.toInt()
-            c.drawCircle(cx, cy, r, paint)
-            c.drawCircle(cx + r * 0.9f, cy + r * 0.2f, r * 0.8f, paint)
-            c.drawCircle(cx - r * 0.9f, cy + r * 0.25f, r * 0.7f, paint)
-        }
-
-        // Hills turn from dry to green as the player terraforms.
         var wet = 0
         var forest = 0
         for (t in board.terrain) { if (t == Terrain.FOREST) forest++ else if (t == Terrain.WET) wet++ }
-        val g = ((forest + wet * 0.4f) / board.size).coerceIn(0f, 1f)
-        paint.color = lerpColor(0xFFC9A26B.toInt(), 0xFF7FCB62.toInt(), g)
-        c.drawPath(hillFar, paint)
-        paint.color = lerpColor(0xFFA97C47.toInt(), 0xFF4FAE45.toInt(), g)
-        c.drawPath(hillNear, paint)
-
-        // floating light motes
+        val goal = if (phase == Phase.FINALE || phase == Phase.WON) 1f else ((forest + wet * 0.5f) / board.size * 1.35f).coerceIn(0f, 1f)
+        green += (goal - green) * 0.03f
+        dst.set(0f, 0f, width.toFloat(), height.toFloat())
+        for (k in 0..1) {
+            val b = Pix.get(if (k == 0) "e_bgdry" else "e_bggreen") ?: continue
+            if (k == 1 && green < 0.01f) continue
+            val w = min(b.width.toFloat(), b.height * width.toFloat() / height)
+            val h = w * height / width
+            bgSrc.set(((b.width - w) / 2).toInt(), (b.height - h).toInt(), ((b.width + w) / 2).toInt(), b.height)
+            bmpPaint.alpha = if (k == 0) 255 else (green * 255).toInt()
+            c.drawBitmap(b, bgSrc, dst, bmpPaint)
+        }
+        bmpPaint.alpha = 255
+        // pollen in the sun
         for (k in 0 until 14) {
             val sp = 12f + (k % 5) * 6f
             val x = (k * 97.3f + sin(time * 0.6f + k) * 20f) % width
             val y = height - ((time * sp + k * 151f) % (height * 1.1f))
-            paint.color = 0x55FFFFFF
-            c.drawCircle(x, y, cs * (0.05f + (k % 3) * 0.025f), paint)
+            BlockArt.glow(c, x, y, cs * (0.22f + (k % 3) * 0.1f), 0xFFFFF0C0.toInt(), 0.55f)
         }
     }
+
+    private var green = 0f
 
     private fun lerpColor(a: Int, b: Int, t: Float): Int {
         val r = (Color.red(a) + (Color.red(b) - Color.red(a)) * t).toInt()
@@ -806,9 +764,8 @@ class GameEngine(
             if (cur == Terrain.WET && a >= 1f) {
                 // moving glint on the river
                 val ph = time * 1.3f + (r * 0.7f + col * 0.45f)
-                paint.color = ((0x38 + 0x30 * sin(ph)).toInt().coerceIn(0, 255) shl 24) or 0xFFFFFF
                 val gx = left + cs * (0.3f + 0.4f * ((ph * 0.25f) % 1f))
-                c.drawOval(gx - cs * 0.12f, top + cs * 0.78f, gx + cs * 0.12f, top + cs * 0.86f, paint)
+                BlockArt.glow(c, gx, top + cs * (0.5f + 0.3f * sin(ph * 0.7f)), cs * 0.55f, 0xFFBFF4FF.toInt(), 0.30f + 0.25f * sin(ph))
             }
         }
         bmpPaint.alpha = 255
@@ -823,7 +780,7 @@ class GameEngine(
             val r = i / board.cols
             val col = i % board.cols
             val k = if (a >= 1f) 1f else easeOutBack(a)
-            val sz = cs * 0.4f * k
+            val sz = cs * 0.62f * k
             val left = bx + col * cs - cs * 0.02f
             val bottom = by + (r + 1) * cs - cs * 0.02f
             c.save()
@@ -832,6 +789,29 @@ class GameEngine(
             c.drawBitmap(tree, null, dst, bmpPaint)
             c.restore()
         }
+    }
+
+    private fun drawFrame(c: Canvas, beam: String, corner: String) {
+        val b = Pix.get(beam) ?: return
+        val t = cs * 0.38f
+        val r = boardRect
+        val o = cs * 0.09f
+        fun bar(cx: Float, cy: Float, len: Float, up: Boolean) {
+            c.save()
+            if (up) c.rotate(90f, cx, cy)
+            dst.set(cx - len / 2, cy - t / 2 + cs * 0.05f, cx + len / 2, cy + t / 2 + cs * 0.05f)
+            paint.color = 0x55000000
+            c.drawRect(dst, paint)
+            dst.offset(0f, -cs * 0.05f)
+            c.drawBitmap(b, null, dst, bmpPaint)
+            c.restore()
+        }
+        bar(r.left - o, r.centerY(), r.height() + t, true)
+        bar(r.right + o, r.centerY(), r.height() + t, true)
+        bar(r.centerX(), r.top - o, r.width() + t, false)
+        bar(r.centerX(), r.bottom + o, r.width() + t, false)
+        val k = cs * 0.58f
+        for (x in floatArrayOf(r.left - o, r.right + o)) for (y in floatArrayOf(r.top - o, r.bottom + o)) Pix.draw(c, corner, x, y, k, k, 1f, 0)
     }
 
     private fun drawBlocks(c: Canvas) {
@@ -878,7 +858,7 @@ class GameEngine(
         val dh = cs * sy
         val top = if (anchorBottom) by + (y + 1f) * cs - dh else by + (y + 0.5f) * cs - dh / 2f
         val cy = top + dh / 2f
-        if (kind == Kind.FLARE) blockArt.drawLive(c, kind, flare, cx, cy, dw, time, true)
+        if (kind.isPower) blockArt.drawLive(c, kind, flare, cx, cy, dw, time, true)
         bmpPaint.alpha = alpha.coerceIn(0, 255)
         dst.set(cx - dw / 2f, top, cx + dw / 2f, top + dh)
         c.drawBitmap(bmp, null, dst, bmpPaint)
@@ -886,8 +866,7 @@ class GameEngine(
         if (kind.isPower) blockArt.drawLive(c, kind, flare, cx, cy, dw, time, false)
         if (kind == Kind.MAGMA) {
             // pulsing heat glow
-            paint.color = ((40 + 35 * sin(time * 4f + x * 2f + y)).toInt().coerceIn(0, 255) shl 24) or 0xFFB347
-            c.drawCircle(cx, cy, dw * 0.3f, paint)
+            BlockArt.glow(c, cx, cy, dw * 1.35f, 0xFFFF6A1A.toInt(), (0.42f + 0.22f * sin(time * 4f + x * 2f + y)) * alpha / 255f)
         }
     }
 

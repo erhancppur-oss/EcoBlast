@@ -1,5 +1,7 @@
 package com.maximasoft.ecoblast.ui.menu
 
+import com.maximasoft.ecoblast.kit.RemoveAds
+import com.maximasoft.ecoblast.ui.common.dp
 import android.app.Application
 import android.content.Intent
 import android.os.Bundle
@@ -67,6 +69,18 @@ class MainActivity : AppCompatActivity() {
         b.btnLevels.bouncy { CommonDialogs.levelSelect(this) { startGame(it) } }
         b.btnHelp.bouncy { CommonDialogs.help(this) }
         b.btnSettings.bouncy { CommonDialogs.settings(this) }
+        // buy once, all ads off
+        noAds = android.widget.TextView(this, null, 0, R.style.EcoText).apply {
+            gravity = android.view.Gravity.CENTER
+            textSize = 15.5f
+            maxLines = 2
+            setBackgroundResource(R.drawable.btn_red)
+            setPadding(dp(12f), dp(9f), dp(12f), dp(14f))
+            bouncy { RemoveAds.open(this@MainActivity) }
+        }
+        val lp = android.widget.LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12f) }
+        b.content.addView(noAds, b.content.indexOfChild(b.btnSettings) + 1, lp)
+        RemoveAds.addListener(adsChanged)
 
         // Idle "breathing" on the play button.
         b.btnPlay.post { breathe(b.btnPlay) }
@@ -88,8 +102,23 @@ class MainActivity : AppCompatActivity() {
         }.start()
     }
 
+    private lateinit var noAds: android.widget.TextView
+    private val adsChanged = RemoveAds.Changed { showOwned() }
+
+    private fun showOwned() {
+        noAds.text = RemoveAds.label(this)
+        noAds.isEnabled = !RemoveAds.owned()
+        noAds.alpha = if (RemoveAds.owned()) 0.75f else 1f
+    }
+
+    override fun onDestroy() {
+        RemoveAds.removeListener(adsChanged)
+        super.onDestroy()
+    }
+
     override fun onResume() {
         super.onResume()
+        showOwned()
         vm.refresh()
     }
 

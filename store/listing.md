@@ -45,6 +45,8 @@ Works offline. Available in English, Turkish, Spanish, German, French and Russia
 
 Ready to turn a desert into a paradise?
 
+⭐ Buy once and turn off all ads for good. No subscription.
+
 **Release notes 1.0.0:** First release – 60 levels, water, forest, sun and magma blocks, Wind Turbine, Nature Bomb and Solar Flare power-ups.
 
 ## Türkçe (tr-TR)
@@ -86,5 +88,7 @@ Hamlen mi bitti? İsteğe bağlı bir reklam izleyerek +5 hamle kazan ya da ücr
 İnternetsiz oynanır. Türkçe, İngilizce, İspanyolca, Almanca, Fransızca ve Rusça.
 
 Bir çölü cennete çevirmeye hazır mısın?
+
+⭐ 1 kez satın al, tüm reklamlar kalıcı olarak kapansın. Abonelik yok.
 
 **Sürüm notları 1.0.0:** İlk sürüm – 60 bölüm, su, orman, güneş ve magma blokları, Rüzgâr Türbini, Doğa Bombası ve Güneş Patlaması güçlendirmeleri.

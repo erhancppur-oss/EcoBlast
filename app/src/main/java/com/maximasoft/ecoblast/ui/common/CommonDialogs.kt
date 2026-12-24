@@ -1,5 +1,6 @@
 package com.maximasoft.ecoblast.ui.common
 
+import com.maximasoft.ecoblast.kit.RemoveAds
 import android.app.Activity
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -80,10 +81,12 @@ object CommonDialogs {
         val lp = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = ctx.dp(8f) } }
         val d = EcoDialog(ctx).title(ctx.getString(R.string.settings))
         d.view(switchRow(R.string.sound, app.store.soundOn) { app.store.soundOn = it; app.sound.enabled = it }, lp())
+        d.view(switchRow(R.string.music, app.store.musicOn) { app.store.musicOn = it; app.music.enabled = it }, lp())
         d.view(switchRow(R.string.vibration, app.store.vibrationOn) {
             app.store.vibrationOn = it; app.haptics.enabled = it
             if (it) app.haptics.pulse(0.6f)
         }, lp())
+        d.button(RemoveAds.label(ctx), R.drawable.btn_orange, dismiss = false) { RemoveAds.open(activity) }
         if (app.ads.privacyOptionsRequired) {
             d.button(ctx.getString(R.string.privacy_options), R.drawable.btn_blue, dismiss = false) { app.ads.showPrivacyOptions(activity) }
         }

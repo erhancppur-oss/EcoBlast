@@ -1,5 +1,6 @@
 package com.maximasoft.ecoblast.ui.common
 
+import com.maximasoft.ecoblast.kit.Pix
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -52,29 +53,10 @@ object GoalIcons {
         GoalType.YELLOW -> BlockArt.renderIcon(Kind.YELLOW, Kind.BLUE, size)
         GoalType.PURPLE -> BlockArt.renderIcon(Kind.PURPLE, Kind.BLUE, size)
         GoalType.MAGMA -> BlockArt.renderIcon(Kind.MAGMA, Kind.BLUE, size)
-        GoalType.FOREST -> {
-            val b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val c = Canvas(b)
-            val p = Paint(Paint.ANTI_ALIAS_FLAG)
-            p.color = -1
-            p.shader = RadialGradient(size * 0.5f, size * 0.7f, size * 0.55f, 0xFF8EDB62.toInt(), 0xFF3E9C3A.toInt(), Shader.TileMode.CLAMP)
-            c.drawOval(RectF(size * 0.06f, size * 0.55f, size * 0.94f, size * 0.95f), p)
-            val tree = TerrainArt.tree((size * 0.9f).toInt())
-            c.drawBitmap(tree, size * 0.05f, 0f, null)
-            tree.recycle()
-            b
-        }
+        GoalType.FOREST -> TerrainArt.tree(size)
         GoalType.WATER -> {
             val b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-            val c = Canvas(b)
-            val p = Paint(Paint.ANTI_ALIAS_FLAG)
-            val s = size.toFloat()
-            p.color = -1
-            p.shader = LinearGradient(0f, 0f, 0f, s, 0xFF9BE6FF.toInt(), 0xFF1C74D4.toInt(), Shader.TileMode.CLAMP)
-            c.drawPath(BlockArt.drop(s / 2, s / 2, s * 0.9f), p)
-            p.shader = null
-            p.color = 0xCCFFFFFF.toInt()
-            c.drawCircle(s * 0.4f, s * 0.6f, s * 0.07f, p)
+            Pix.get("p_drop", size, size, 0xFF4FC8FF.toInt())?.let { Canvas(b).drawBitmap(it, 0f, 0f, null) }
             b
         }
         GoalType.SCORE -> {

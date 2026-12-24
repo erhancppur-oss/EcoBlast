@@ -32,6 +32,10 @@ class ProgressStore(context: Context) {
         get() = p.getBoolean("sound", true)
         set(v) = p.edit { putBoolean("sound", v) }
 
+    var musicOn: Boolean
+        get() = p.getBoolean("music", true)
+        set(v) = p.edit { putBoolean("music", v) }
+
     var vibrationOn: Boolean
         get() = p.getBoolean("vibration", true)
         set(v) = p.edit { putBoolean("vibration", v) }

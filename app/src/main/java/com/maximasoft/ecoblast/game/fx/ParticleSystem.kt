@@ -2,10 +2,12 @@ package com.maximasoft.ecoblast.game.fx
 
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.RectF
+import com.maximasoft.ecoblast.kit.Pix
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * Allocation-free particle pool (structure of arrays). Shapes: sparks, water drops, leaves, stars,
@@ -41,36 +43,6 @@ class ParticleSystem(private val cap: Int = 2200) {
     private val type = IntArray(cap)
     var count = 0
         private set
-
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
-
-    // Unit shapes (size 1, centered), scaled at draw time.
-    private val dropPath = Path().apply {
-        moveTo(0f, -0.6f)
-        cubicTo(0.12f, -0.35f, 0.42f, -0.05f, 0.42f, 0.18f)
-        cubicTo(0.42f, 0.42f, 0.22f, 0.6f, 0f, 0.6f)
-        cubicTo(-0.22f, 0.6f, -0.42f, 0.42f, -0.42f, 0.18f)
-        cubicTo(-0.42f, -0.05f, -0.12f, -0.35f, 0f, -0.6f)
-        close()
-    }
-    private val leafPath = Path().apply {
-        moveTo(0f, -0.6f)
-        quadTo(0.5f, -0.1f, 0f, 0.6f)
-        quadTo(-0.5f, -0.1f, 0f, -0.6f)
-        close()
-    }
-    private val starPath = Path().apply {
-        for (i in 0 until 8) {
-            val a = (i * Math.PI / 4 - Math.PI / 2).toFloat()
-            val r = if (i % 2 == 0) 0.6f else 0.2f
-            if (i == 0) moveTo(cos(a) * r, sin(a) * r) else lineTo(cos(a) * r, sin(a) * r)
-        }
-        close()
-    }
-    private val shardPath = Path().apply {
-        moveTo(0f, -0.55f); lineTo(0.45f, 0.2f); lineTo(0.05f, 0.5f); lineTo(-0.4f, 0.15f); close()
-    }
 
     fun clear() { count = 0 }
 
@@ -113,9 +85,25 @@ class ParticleSystem(private val cap: Int = 2200) {
         color[to] = color[from]; type[to] = type[from]
     }
 
-    private fun alphaOf(c: Int, f: Float): Int {
-        val a = ((c ushr 24) * f).toInt().coerceIn(0, 255)
-        return (c and 0x00FFFFFF) or (a shl 24)
+    private val pic = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val add = Paint(Paint.FILTER_BITMAP_FLAG).apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD) }
+    private val box = RectF()
+
+    private fun put(c: Canvas, n: String, px: Int, i: Int, w: Float, h: Float, deg: Float, col: Int, alpha: Float, light: Boolean) {
+        val b = Pix.get(n, px, px, col or 0xFF000000.toInt()) ?: return
+        val p = if (light) add else pic
+        p.alpha = (alpha * 255).toInt().coerceIn(0, 255)
+        box.set(-w / 2, -h / 2, w / 2, h / 2)
+        c.save()
+        c.translate(x[i], y[i])
+        if (deg != 0f) c.rotate(deg)
+        c.drawBitmap(b, null, box, p)
+        c.restore()
+    }
+
+    private fun vivid(c: Int): Boolean {
+        val r = (c shr 16) and 255; val g = (c shr 8) and 255; val b = c and 255
+        return maxOf(r, g, b) - minOf(r, g, b) > 90
     }
 
     fun draw(canvas: Canvas) {
@@ -123,64 +111,32 @@ class ParticleSystem(private val cap: Int = 2200) {
             val f = (life[i] / maxLife[i]).coerceIn(0f, 1f)
             val c = color[i]
             val s = size[i]
+            val ca = (c ushr 24) / 255f
+            val hold = (f * 2f).coerceAtMost(1f) * ca
             when (type[i]) {
-                SPARK -> {
-                    paint.color = alphaOf(c, f * 0.35f)
-                    canvas.drawCircle(x[i], y[i], s * (0.9f + f), paint)
-                    paint.color = alphaOf(c, f)
-                    canvas.drawCircle(x[i], y[i], s * (0.35f + 0.65f * f), paint)
-                }
-                EMBER -> {
-                    paint.color = alphaOf(c, f)
-                    canvas.drawCircle(x[i], y[i], s * f, paint)
+                SPARK, EMBER -> {
+                    val g = s * (if (type[i] == SPARK) 5.2f else 6.5f) * (0.45f + 0.55f * f)
+                    put(canvas, "p_glow", 64, i, g, g, 0f, c, f * ca, true)
+                    put(canvas, "p_glow", 64, i, g * 0.42f, g * 0.42f, 0f, -1, f * ca, true)
                 }
                 RING -> {
                     val p = 1f - f
-                    stroke.color = alphaOf(c, f)
-                    stroke.strokeWidth = s * 0.12f * f + 1f
-                    canvas.drawCircle(x[i], y[i], s * (0.15f + 0.85f * (1f - (1f - p) * (1f - p))), stroke)
+                    val r = s * (0.15f + 0.85f * (1f - (1f - p) * (1f - p))) * 2.2f
+                    put(canvas, "p_ring", 256, i, r, r, 0f, c, f * ca, true)
                 }
                 SMOKE -> {
-                    paint.color = alphaOf(c, f * 0.5f)
-                    canvas.drawCircle(x[i], y[i], s * (1.6f - f * 0.8f), paint)
+                    val r = s * (3.6f - f * 2f)
+                    put(canvas, "p_puff", 128, i, r, r, (i * 47 % 360) + f * 60f, c, f * ca * 0.8f, false)
                 }
-                PETAL -> {
-                    paint.color = alphaOf(c, (f * 2f).coerceAtMost(1f))
-                    canvas.save()
-                    canvas.translate(x[i], y[i]); canvas.rotate(rot[i])
-                    canvas.scale(s, s * (0.55f + 0.45f * cos(rot[i] * 0.05f)))
-                    canvas.drawPath(leafPath, paint)
-                    canvas.restore()
+                PETAL -> put(canvas, "p_petal", 64, i, s * 1.5f, s * 1.5f * (0.45f + 0.55f * cos(rot[i] * 0.05f)), rot[i], c, hold, false)
+                DROP -> put(canvas, "p_drop", 64, i, s * 1.45f, s * 1.7f, atan2(vy[i], vx[i]) * RAD_TO_DEG + 90f, c, hold * 0.92f, false)
+                LEAF -> put(canvas, "p_leaf", 64, i, s * 1.7f * (0.45f + 0.55f * cos(rot[i] * 0.03f)), s * 1.7f, rot[i], c, hold, false)
+                STAR -> {
+                    val r = s * (0.6f + 0.4f * f) * 1.35f
+                    put(canvas, "p_glow", 64, i, r * 1.6f, r * 1.6f, 0f, c, hold * 0.6f, true)
+                    put(canvas, "p_star", 64, i, r, r, rot[i], c, hold, false)
                 }
-                else -> {
-                    val path = when (type[i]) {
-                        DROP -> dropPath
-                        LEAF -> leafPath
-                        STAR -> starPath
-                        else -> shardPath
-                    }
-                    paint.color = alphaOf(c, (f * 2f).coerceAtMost(1f))
-                    canvas.save()
-                    canvas.translate(x[i], y[i])
-                    if (type[i] == DROP) {
-                        canvas.rotate(atan2(vy[i], vx[i]) * RAD_TO_DEG + 90f)
-                        canvas.scale(s * 0.8f, s * 1.1f)
-                    } else {
-                        canvas.rotate(rot[i])
-                        val sc = if (type[i] == STAR) s * (0.6f + 0.4f * f) else s
-                        canvas.scale(sc, sc)
-                    }
-                    canvas.drawPath(path, paint)
-                    if (type[i] == LEAF) {
-                        stroke.color = alphaOf(0x99245A1E.toInt(), f)
-                        stroke.strokeWidth = 0.06f
-                        canvas.drawLine(0f, -0.5f, 0f, 0.5f, stroke)
-                    } else if (type[i] == DROP) {
-                        paint.color = alphaOf(0xCCFFFFFF.toInt(), f)
-                        canvas.drawCircle(-0.14f, 0.15f, 0.1f, paint)
-                    }
-                    canvas.restore()
-                }
+                else -> put(canvas, if (vivid(c)) "p_gem" else "p_chip", 64, i, s * 1.7f, s * 1.7f, rot[i], c, hold, false)
             }
         }
     }

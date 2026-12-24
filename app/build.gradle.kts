@@ -30,8 +30,8 @@ android {
         applicationId = "com.maximasoft.ecoblast"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -48,6 +48,7 @@ android {
 
     buildTypes {
         debug {
+            applicationIdSuffix = ".dev"
             manifestPlaceholders["admobAppId"] = testAppId
             buildConfigField("String", "AD_BANNER", "\"$testBanner\"")
             buildConfigField("String", "AD_INTERSTITIAL", "\"$testInterstitial\"")
@@ -97,6 +98,7 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-ads:24.7.0")
     implementation("com.google.android.ump:user-messaging-platform:3.2.0")
+    implementation("com.android.billingclient:billing:8.0.0")
     // Newer WorkManager than the one Google Mobile Ads pulls in (avoids the R8 release crash seen in Bubblant)
     implementation("androidx.work:work-runtime-ktx:2.10.5")
 
